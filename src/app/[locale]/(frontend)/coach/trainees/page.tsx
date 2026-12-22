@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { requireCoach } from '@/modules/coach-day/auth'
 import { loadLeaderboard } from '@/modules/gamification/server'
 import { coachingInsights, feeStatus } from '@/modules/gamification/insights'
+import { Avatar } from '@/modules/profile/components'
 import { MarkPaidButton } from '@/modules/coach-day/components/quick-actions'
 
 export const dynamic = 'force-dynamic'
@@ -35,12 +36,15 @@ export default async function CoachTraineesPage() {
           return (
             <div key={r.clientId} className="rounded-2xl border border-ui-border-base bg-ui-bg-component p-4">
               <div className="flex items-start justify-between gap-2">
-                <div>
+                <div className="flex items-center gap-3">
+                  <Avatar src={c?.photo} name={r.name} size={44} />
+                  <div>
                   <div className="text-lg font-bold">{r.name}</div>
                   <div className="text-xs text-ui-fg-muted">
                     {[c?.schedule?.slotTime && `🕕 ${c.schedule.slotTime}`, a && `${a} yrs`, c?.profile?.heightCm && `${c.profile.heightCm} cm`]
                       .filter(Boolean)
                       .join(' · ')}
+                  </div>
                   </div>
                 </div>
                 <span className="rounded-full px-2 py-1 text-[11px] font-bold" style={{ color: tone[fee.tone], border: `1px solid ${tone[fee.tone]}` }}>

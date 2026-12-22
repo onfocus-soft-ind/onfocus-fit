@@ -114,3 +114,12 @@ export async function weightSeries(clientId: number) {
   })
   return res.docs.map((d) => ({ date: d.measuredAt.slice(0, 10), kg: d.weightKg as number }))
 }
+
+/** Public coach card for trainees (single-coach app: the first coach account). */
+export async function coachCard() {
+  const payload = await getPayload({ config: await config })
+  const res = await payload.find({ collection: 'users', sort: 'createdAt', limit: 1, depth: 0, overrideAccess: true })
+  const c = res.docs[0]
+  if (!c) return null
+  return { name: c.name || 'Your coach', title: c.title ?? null, phone: c.phone ?? null, bio: c.bio ?? null, photo: c.photo ?? null }
+}

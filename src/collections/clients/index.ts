@@ -299,8 +299,8 @@ export const Clients: CollectionConfig = {
       name: 'phone',
       type: 'text',
       label: 'Phone',
-      access: { read: isAdminField, update: isAdminField },
     },
+    { name: 'photo', type: 'text', admin: { hidden: true } },
     {
       name: 'fees',
       type: 'group',

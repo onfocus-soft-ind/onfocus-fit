@@ -58,7 +58,7 @@ export default async function CoachDayPage() {
     <div className="mx-auto max-w-xl px-4 pb-10 pt-5">
       <div className="mb-5 flex items-center justify-between">
         <Logo className="text-2xl" />
-        <Link href="/admin/collections/plans" className="text-xs text-ui-fg-muted">More ⋯</Link>
+        <div className="flex items-center gap-4"><Link href="/admin/collections/plans" className="text-xs text-ui-fg-muted">More ⋯</Link><Link href="/coach/profile" className="text-xs font-semibold" style={{ color: 'var(--color-stat-blue)' }}>My profile</Link></div>
       </div>
       <h1 className="font-display text-4xl font-black uppercase italic leading-none">Today</h1>
       <p className="mb-5 mt-1 text-sm text-ui-fg-muted">

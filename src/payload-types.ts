@@ -182,6 +182,14 @@ export interface ClientAuthOperations {
  */
 export interface User {
   id: number;
+  name?: string | null;
+  /**
+   * e.g. Strength & conditioning coach
+   */
+  title?: string | null;
+  phone?: string | null;
+  bio?: string | null;
+  photo?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -247,6 +255,7 @@ export interface Client {
     days?: ('1' | '2' | '3' | '4' | '5' | '6' | '0')[] | null;
   };
   phone?: string | null;
+  photo?: string | null;
   /**
    * Coach-only. Due date rolls forward when you add a payment.
    */
@@ -862,6 +871,11 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  title?: T;
+  phone?: T;
+  bio?: T;
+  photo?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -906,6 +920,7 @@ export interface ClientsSelect<T extends boolean = true> {
         days?: T;
       };
   phone?: T;
+  photo?: T;
   fees?:
     | T
     | {

@@ -28,6 +28,13 @@ export const Users: CollectionConfig = {
   hooks: {
     beforeValidate: [validatePassword],
   },
-  fields: [],
+  fields: [
+    { name: 'name', type: 'text', label: 'Name' },
+    { name: 'title', type: 'text', label: 'Title', admin: { description: 'e.g. Strength & conditioning coach' } },
+    { name: 'phone', type: 'text', label: 'Phone (shown to trainees)' },
+    { name: 'bio', type: 'textarea', label: 'About you', maxLength: 600 },
+    // Small JPEG data URL (resized on the device) — no file storage needed on Vercel.
+    { name: 'photo', type: 'text', admin: { hidden: true } },
+  ],
   versions: false,
 }

@@ -17,6 +17,7 @@ import * as migration_20260830_141943_hevy_pack from './20260830_141943_hevy_pac
 import * as migration_20260830_142809_client_profile from './20260830_142809_client_profile';
 import * as migration_20261222_185432_forge_coaching from './20261222_185432_forge_coaching';
 import * as migration_20261222_191656_coach_day from './20261222_191656_coach_day';
+import * as migration_20261222_193303_profiles from './20261222_193303_profiles';
 
 export const migrations = [
   {
@@ -112,6 +113,11 @@ export const migrations = [
   {
     up: migration_20261222_191656_coach_day.up,
     down: migration_20261222_191656_coach_day.down,
-    name: '20261222_191656_coach_day'
+    name: '20261222_191656_coach_day',
+  },
+  {
+    up: migration_20261222_193303_profiles.up,
+    down: migration_20261222_193303_profiles.down,
+    name: '20261222_193303_profiles'
   },
 ];

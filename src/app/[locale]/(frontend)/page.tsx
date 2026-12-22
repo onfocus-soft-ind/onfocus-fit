@@ -1,8 +1,11 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { getPayload } from 'payload'
+import config from '@/payload.config'
 import { loadTrainingPlans } from '@/modules/training/plans/server'
 import { loadCoachMessages, loadLeaderboard } from '@/modules/gamification/server'
-import { attendanceCalendar, lastSession, nextSession } from '@/modules/gamification/trainee'
+import { attendanceCalendar, coachCard, lastSession, nextSession } from '@/modules/gamification/trainee'
+import { Avatar } from '@/modules/profile/components'
 import { EnablePush } from '@/modules/notifications/enable-push'
 
 export const dynamic = 'force-dynamic'
@@ -15,11 +18,14 @@ export default async function HomePage() {
 
   const me = result.user as typeof result.user & { schedule?: { slotTime?: string | null; days?: string[] | null } }
   const clientId = Number(me.id)
-  const [board, messages, cal, last] = await Promise.all([
+  const payload = await getPayload({ config: await config })
+  const [board, messages, cal, last, coach, fresh] = await Promise.all([
     loadLeaderboard(),
     loadCoachMessages(clientId, 1),
     attendanceCalendar(clientId, me.schedule?.days, 1),
     lastSession(clientId),
+    coachCard(),
+    payload.findByID({ collection: 'clients', id: clientId, depth: 0, overrideAccess: true }),
   ])
   const row = board.find((r) => r.clientId === clientId)
   const rank = board.findIndex((r) => r.clientId === clientId) + 1
@@ -34,6 +40,9 @@ export default async function HomePage() {
         className="relative h-44 bg-cover bg-center"
         style={{ backgroundImage: 'linear-gradient(180deg, rgba(10,11,14,.2), #0a0b0e), url(https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=70)' }}
       >
+        <Link href="/profile" className="absolute right-4 top-4 rounded-full ring-2 ring-white/30">
+          <Avatar src={fresh.photo} name={fresh.name} size={40} />
+        </Link>
         <div className="absolute inset-x-4 bottom-3">
           <div className="text-sm text-white/70">Hi {first} 👋</div>
           <div className="font-display text-3xl font-black uppercase italic leading-none">
@@ -49,7 +58,30 @@ export default async function HomePage() {
           <Stat big={`${s?.attendancePct ?? 0}%`} small="ATTENDANCE" />
         </div>
 
-        {msg && (
+        {coach && (
+          <div className="rounded-2xl border border-ui-border-base bg-ui-bg-component p-4">
+            <div className="flex items-center gap-3">
+              <Avatar src={coach.photo} name={coach.name} size={52} />
+              <div className="min-w-0 flex-1">
+                <div className="text-[11px] font-bold uppercase tracking-wide text-ui-fg-muted">Your coach</div>
+                <div className="font-semibold">{coach.name}</div>
+                {coach.title && <div className="text-xs text-ui-fg-muted">{coach.title}</div>}
+              </div>
+              {coach.phone && (
+                <a href={`https://wa.me/${coach.phone.replace(/\D/g, '').replace(/^(\d{10})$/, '91$1')}`} className="rounded-xl border border-ui-border-base px-3 py-2 text-sm font-semibold">💬 Chat</a>
+              )}
+            </div>
+            {coach.bio && <p className="mt-3 text-sm text-ui-fg-subtle">{coach.bio}</p>}
+            {msg && (
+              <div className="mt-3 rounded-xl p-3" style={{ background: 'rgba(198,244,50,.08)' }}>
+                <div className="mb-1 text-[11px] font-bold uppercase tracking-wide" style={{ color: 'var(--color-stat-blue)' }}>Latest message</div>
+                <p className="text-sm">{msg.text}</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {!coach && msg && (
           <div className="rounded-2xl border p-4" style={{ borderColor: 'var(--color-stat-blue)' }}>
             <div className="mb-1 text-[11px] font-bold uppercase tracking-wide" style={{ color: 'var(--color-stat-blue)' }}>From your coach</div>
             <p className="text-base">{msg.text}</p>

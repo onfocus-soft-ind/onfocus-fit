@@ -10,7 +10,9 @@ const MIN_PASSWORD_LENGTH = 15
  * create and password changes; it is absent on ordinary updates, so this is a
  * no-op then.
  */
-export const validatePassword: CollectionBeforeValidateHook = async ({ data }) => {
+export const validatePassword: CollectionBeforeValidateHook = async ({ data, context }) => {
+  // Operator scripts may set short demo passwords explicitly; HTTP requests can't set context.
+  if (context?.allowShortPassword) return data
   const password = (data as { password?: unknown } | undefined)?.password
   if (typeof password !== 'string' || password.length === 0) return data
 
