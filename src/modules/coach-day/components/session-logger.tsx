@@ -240,12 +240,19 @@ export function SessionLogger({
       )}
       {/* Header */}
       <div className="flex items-center justify-between px-4 pb-2 pt-[calc(env(safe-area-inset-top)+12px)]">
-        <button type="button" onClick={() => router.push('/coach')} className="text-sm text-white/50">✕ Close</button>
+        <button type="button" onClick={() => router.push('/coach')} className="text-sm text-white/50">‹ Pause</button>
         <div className="text-center">
           <div className="text-sm font-bold">{clientName}</div>
           <div className="text-[11px] text-white/50">{workoutTitle}</div>
         </div>
-        <div className="font-mono text-sm" style={{ color: 'var(--color-stat-blue)' }}>{clock}</div>
+        <div className="flex flex-col items-end gap-1">
+          <div className="font-mono text-sm" style={{ color: 'var(--color-stat-blue)' }}>{clock}</div>
+          {!done && (
+            <button type="button" onClick={() => setExIdx(exercises.length)} className="rounded-full border border-red-400/60 px-2.5 py-0.5 text-[11px] font-bold text-red-300">
+              ■ End
+            </button>
+          )}
+        </div>
       </div>
       <div className="mx-4 h-1.5 overflow-hidden rounded-full bg-white/10">
         <div className="h-full rounded-full transition-all" style={{ width: `${(logged.length / totalSets) * 100}%`, background: 'var(--color-stat-blue)' }} />
