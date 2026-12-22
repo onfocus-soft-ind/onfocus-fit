@@ -15,10 +15,10 @@ if (!PASSWORD) throw new Error('Set DEMO_PASSWORD (see DEMO.md) before seeding.'
 const COACH = 'coach@onfocusfit.app'
 const TRAINEES = [
   // consistency: chance of doing each scheduled session; strength: starting kg multiplier
-  { name: 'Trainee Demo', email: 'trainee@onfocusfit.app', consistency: 0.95, strength: 1, goal: 'build_muscle' },
-  { name: 'Priya Sharma', email: 'priya@onfocusfit.app', consistency: 0.85, strength: 0.7, goal: 'fat_loss' },
-  { name: 'Arjun Reddy', email: 'arjun@onfocusfit.app', consistency: 0.7, strength: 1.2, goal: 'gain_strength' },
-  { name: 'Kavya Nair', email: 'kavya@onfocusfit.app', consistency: 0.5, strength: 0.6, goal: 'fat_loss' },
+  { name: 'Trainee Demo', email: 'trainee@onfocusfit.app', gender: 'male', birthDate: '1996-04-12', heightCm: 175, consistency: 0.95, strength: 1, goal: 'build_muscle' },
+  { name: 'Priya Sharma', email: 'priya@onfocusfit.app', gender: 'female', birthDate: '1994-09-03', heightCm: 162, consistency: 0.85, strength: 0.7, goal: 'fat_loss' },
+  { name: 'Arjun Reddy', email: 'arjun@onfocusfit.app', gender: 'male', birthDate: '1991-01-27', heightCm: 180, consistency: 0.7, strength: 1.2, goal: 'gain_strength' },
+  { name: 'Kavya Nair', email: 'kavya@onfocusfit.app', gender: 'female', birthDate: '1999-11-18', heightCm: 158, consistency: 0.5, strength: 0.6, goal: 'fat_loss' },
 ] as const
 
 const EXERCISES = [
@@ -77,7 +77,7 @@ async function run() {
         status: 'active',
         onboardedAt: new Date(today - 35 * DAY).toISOString(),
         dailyKcalTarget: t.goal === 'fat_loss' ? 1800 : 2600,
-        profile: { goal: t.goal, experience: 'intermediate', heightCm: 170 + Math.round(rand() * 12) },
+        profile: { goal: t.goal, experience: 'intermediate', gender: t.gender, birthDate: t.birthDate, heightCm: t.heightCm },
       },
     })
 
