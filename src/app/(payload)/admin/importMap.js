@@ -7,7 +7,7 @@ import { WorkoutStructureView as WorkoutStructureView_b5f29e6f6bba1c7e450b005df5
 import { ShareLinkUrl as ShareLinkUrl_5b4ded69930ab17298c3ec9588e5f2c2 } from '@/modules/sharing/admin/share-link-url/share-link-url'
 import { AdminIcon as AdminIcon_c158bed9aa5df3ef5e1be6485c1d8cef } from '@/components/admin/brand'
 import { AdminLogo as AdminLogo_c158bed9aa5df3ef5e1be6485c1d8cef } from '@/components/admin/brand'
-import { CoachHome as CoachHome_c158bed9aa5df3ef5e1be6485c1d8cef } from '@/components/admin/brand'
+import { DashboardRedirect as DashboardRedirect_c158bed9aa5df3ef5e1be6485c1d8cef } from '@/components/admin/brand'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -21,6 +21,6 @@ export const importMap = {
   "@/modules/sharing/admin/share-link-url/share-link-url#ShareLinkUrl": ShareLinkUrl_5b4ded69930ab17298c3ec9588e5f2c2,
   "@/components/admin/brand#AdminIcon": AdminIcon_c158bed9aa5df3ef5e1be6485c1d8cef,
   "@/components/admin/brand#AdminLogo": AdminLogo_c158bed9aa5df3ef5e1be6485c1d8cef,
-  "@/components/admin/brand#CoachHome": CoachHome_c158bed9aa5df3ef5e1be6485c1d8cef,
+  "@/components/admin/brand#DashboardRedirect": DashboardRedirect_c158bed9aa5df3ef5e1be6485c1d8cef,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

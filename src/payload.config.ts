@@ -25,6 +25,7 @@ import {
   BodyMeasurements,
   CoachMessages,
   PushSubscriptions,
+  Attendance,
 } from './collections'
 
 const filename = fileURLToPath(import.meta.url)
@@ -78,7 +79,9 @@ export default buildConfig({
         Logo: '@/components/admin/brand#AdminLogo',
         Icon: '@/components/admin/brand#AdminIcon',
       },
-      beforeDashboard: ['@/components/admin/brand#CoachHome'],
+      views: {
+        dashboard: { Component: '@/components/admin/brand#DashboardRedirect' },
+      },
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -104,6 +107,7 @@ export default buildConfig({
     BodyMeasurements,
     CoachMessages,
     PushSubscriptions,
+    Attendance,
   ],
   editor: lexicalEditor(),
   secret: payloadSecret,

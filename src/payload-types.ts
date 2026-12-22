@@ -87,6 +87,7 @@ export interface Config {
     'body-measurements': BodyMeasurement;
     'coach-messages': CoachMessage;
     'push-subscriptions': PushSubscription;
+    attendance: Attendance;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -117,6 +118,7 @@ export interface Config {
     'body-measurements': BodyMeasurementsSelect<false> | BodyMeasurementsSelect<true>;
     'coach-messages': CoachMessagesSelect<false> | CoachMessagesSelect<true>;
     'push-subscriptions': PushSubscriptionsSelect<false> | PushSubscriptionsSelect<true>;
+    attendance: AttendanceSelect<false> | AttendanceSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -236,6 +238,13 @@ export interface Client {
     docs?: (number | Plan)[];
     hasNextPage?: boolean;
     totalDocs?: number;
+  };
+  /**
+   * When this trainee trains with you. Drives the coach Today screen.
+   */
+  schedule?: {
+    slotTime?: string | null;
+    days?: ('1' | '2' | '3' | '4' | '5' | '6' | '0')[] | null;
   };
   phone?: string | null;
   /**
@@ -681,6 +690,19 @@ export interface PushSubscription {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "attendance".
+ */
+export interface Attendance {
+  id: number;
+  client: number | Client;
+  day: string;
+  status: 'present' | 'late' | 'absent';
+  markedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -778,6 +800,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'push-subscriptions';
         value: number | PushSubscription;
+      } | null)
+    | ({
+        relationTo: 'attendance';
+        value: number | Attendance;
       } | null);
   globalSlug?: string | null;
   user:
@@ -873,6 +899,12 @@ export interface ClientsSelect<T extends boolean = true> {
   dailyKcalTarget?: T;
   lastWorkoutAt?: T;
   plans?: T;
+  schedule?:
+    | T
+    | {
+        slotTime?: T;
+        days?: T;
+      };
   phone?: T;
   fees?:
     | T
@@ -1208,6 +1240,18 @@ export interface PushSubscriptionsSelect<T extends boolean = true> {
   endpoint?: T;
   p256dh?: T;
   auth?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "attendance_select".
+ */
+export interface AttendanceSelect<T extends boolean = true> {
+  client?: T;
+  day?: T;
+  status?: T;
+  markedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

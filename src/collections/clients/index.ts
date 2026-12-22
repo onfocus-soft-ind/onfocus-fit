@@ -258,6 +258,44 @@ export const Clients: CollectionConfig = {
       label: "Trainee's plans",
     },
     {
+      name: 'schedule',
+      type: 'group',
+      label: 'Training slot',
+      access: { update: isAdminField },
+      admin: { description: 'When this trainee trains with you. Drives the coach Today screen.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'slotTime',
+              type: 'text',
+              label: 'Start time (24h)',
+              admin: { width: '30%', placeholder: '06:00' },
+              validate: (v: unknown) =>
+                v == null || v === '' || /^([01]\d|2[0-3]):[0-5]\d$/.test(String(v)) || 'Use HH:MM, e.g. 06:00',
+            },
+            {
+              name: 'days',
+              type: 'select',
+              hasMany: true,
+              label: 'Days',
+              admin: { width: '70%' },
+              options: [
+                { label: 'Mon', value: '1' },
+                { label: 'Tue', value: '2' },
+                { label: 'Wed', value: '3' },
+                { label: 'Thu', value: '4' },
+                { label: 'Fri', value: '5' },
+                { label: 'Sat', value: '6' },
+                { label: 'Sun', value: '0' },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: 'phone',
       type: 'text',
       label: 'Phone',

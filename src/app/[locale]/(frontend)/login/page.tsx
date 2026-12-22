@@ -92,7 +92,7 @@ export default function LoginPage() {
           {loading ? t('loggingIn') : t('button')}
         </Button>
       </Surface>
-      <a href="/admin" className="relative mt-4 w-full max-w-sm text-center text-xs text-white/60 underline-offset-4 hover:underline">
+      <a href="/admin/login?redirect=%2Fcoach" className="relative mt-4 w-full max-w-sm text-center text-xs text-white/60 underline-offset-4 hover:underline">
         Coach? Sign in to the coach console →
       </a>
       <MadeBy className="relative mt-6 block w-full text-center" />

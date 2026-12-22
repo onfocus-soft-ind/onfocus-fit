@@ -51,3 +51,10 @@ export function CoachHome() {
     </div>
   )
 }
+
+/** The console's dashboard is replaced by the simple coach app. */
+export async function DashboardRedirect(): Promise<null> {
+  const { redirect } = await import('next/navigation')
+  redirect('/coach')
+  return null
+}

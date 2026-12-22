@@ -21,7 +21,7 @@ export function AppNav() {
   const pathname = usePathname()
   // Strip the locale prefix ("/en/history" → "/history") for matching.
   const path = pathname.replace(/^\/(pl|en)(?=\/|$)/, '') || '/'
-  if (/^\/(login|set-password|onboarding|share)/.test(path) || /\/workout|\/session/.test(path)) return null
+  if (/^\/(login|set-password|onboarding|share|coach)/.test(path) || /\/workout|\/session/.test(path)) return null
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-ui-border-base bg-ui-bg-component pb-[env(safe-area-inset-bottom)]">
