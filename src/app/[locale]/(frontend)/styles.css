@@ -516,3 +516,9 @@ body {
   --shadow-borders-interactive-with-active: 0 0 0 2px #c6f432;
   --shadow-borders-interactive-w-focus: 0 0 0 2px #c6f432;
 }
+
+/* App-like feel on phones: no sideways drift, no rubber-band bounce, no double-tap zoom. */
+html, body { overflow-x: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+body { touch-action: pan-y; }
+button, a, input, select, textarea { touch-action: manipulation; }
+input, select, textarea { font-size: 16px; } /* iOS zooms into fields under 16px */

@@ -172,6 +172,12 @@ export function SessionLogger({
     advance()
   }
 
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [])
+
   const pick = async (lib: LibraryExercise) => {
     // Pull this trainee's most recent sets of the chosen exercise for reference.
     const qs = new URLSearchParams({
@@ -229,7 +235,7 @@ export function SessionLogger({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[#0a0b0e] text-white">
+    <div className="fixed inset-0 z-50 flex h-[100dvh] flex-col overflow-hidden overscroll-none bg-[#0a0b0e] text-white">
       {picker && (
         <ExercisePicker
           library={library}
