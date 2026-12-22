@@ -4,13 +4,14 @@
  * badges, attendance and progress charts are already populated.
  *
  * Idempotent-ish: exits early if the demo coach already exists.
- * Logins are read from DEMO_PASSWORD (default in DEMO.md).
+ * Logins use DEMO_PASSWORD from the environment.
  */
 import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from '../payload.config.js'
 
-const PASSWORD = process.env.DEMO_PASSWORD || 'OnFocusFit2026!'
+const PASSWORD = process.env.DEMO_PASSWORD
+if (!PASSWORD) throw new Error('Set DEMO_PASSWORD (see DEMO.md) before seeding.')
 const COACH = 'coach@onfocusfit.app'
 const TRAINEES = [
   // consistency: chance of doing each scheduled session; strength: starting kg multiplier
@@ -118,7 +119,7 @@ async function run() {
               reps: isPlank ? undefined : '8-10',
               kg: isPlank ? undefined : String(Math.round(EXERCISES[exIndex].kg * t.strength)),
               durationSec: isPlank ? 45 : undefined,
-              rest: '90s',
+              rest: '90',
             },
           }),
         })
@@ -163,10 +164,10 @@ async function run() {
               exerciseRow: row.id,
               setNumber: s,
               setType: 'normal',
-              weight: isPlank ? undefined : Math.round(EXERCISES[exIndex].kg * t.strength + week * 2.5),
+              weightLeft: isPlank ? undefined : Math.round(EXERCISES[exIndex].kg * t.strength + week * 2.5),
               isBodyweight: isPlank,
               durationSec: isPlank ? 45 + week * 5 : undefined,
-              reps: isPlank ? undefined : String(10 - s + (rand() > 0.5 ? 1 : 0)),
+              ...(isPlank ? {} : (() => { const r = String(10 - s + (rand() > 0.5 ? 1 : 0)); return { repsLeft: r } })()),
               rir: '2',
               completedAt: end.toISOString(),
             },

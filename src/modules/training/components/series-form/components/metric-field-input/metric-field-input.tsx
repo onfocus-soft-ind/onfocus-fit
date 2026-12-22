@@ -13,8 +13,14 @@ import {
   type MetricFormValues,
 } from '@/modules/training/logs'
 
+const BILATERAL_LABELS: Partial<Record<MetricField, string>> = {
+  weightLeft: 'Weight (kg)',
+  repsLeft: 'Reps',
+}
+
 export function MetricFieldInput({
   field,
+  bilateral = false,
   isFirst,
   autoFocus,
   register,
@@ -22,6 +28,8 @@ export function MetricFieldInput({
   validate,
 }: {
   field: MetricField
+  /** Two-sided lift: one weight/reps pair, stored in the left fields. */
+  bilateral?: boolean
   isFirst: boolean
   autoFocus: boolean
   register: UseFormRegister<MetricFormValues>
@@ -64,13 +72,13 @@ export function MetricFieldInput({
 
   if (meta.units) {
     return (
-      <Field label={meta.label}>
+      <Field label={(bilateral && BILATERAL_LABELS[field]) || meta.label}>
         <span className="inline-flex items-stretch gap-1">
           <Input
             variant="compact-unit"
             type="number"
             step="any"
-            placeholder={meta.placeholder}
+            placeholder={bilateral && field === 'weightLeft' ? 'kg' : meta.placeholder}
             autoFocus={autoFocus}
             {...register(field, firstFieldOptions)}
           />
@@ -94,7 +102,7 @@ export function MetricFieldInput({
   }
 
   return (
-    <Field label={meta.label}>
+    <Field label={(bilateral && BILATERAL_LABELS[field]) || meta.label}>
       <Input
         variant="compact"
         type={meta.numeric ? 'number' : 'text'}
@@ -102,7 +110,7 @@ export function MetricFieldInput({
         min={meta.numeric ? meta.min : undefined}
         max={meta.numeric ? meta.max : undefined}
         inputMode={meta.inputMode}
-        placeholder={meta.placeholder}
+        placeholder={bilateral && field === 'weightLeft' ? 'kg' : meta.placeholder}
         autoFocus={autoFocus}
         {...register(field, firstFieldOptions)}
       />

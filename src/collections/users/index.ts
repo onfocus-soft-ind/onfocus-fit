@@ -4,6 +4,7 @@ import { validatePassword } from '../../lib/validate-password'
 
 export const Users: CollectionConfig = {
   slug: 'users',
+  labels: { singular: 'Coach', plural: 'Coaches' },
   admin: {
     useAsTitle: 'email',
   },

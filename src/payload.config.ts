@@ -68,6 +68,18 @@ export default buildConfig({
   },
   admin: {
     user: Users.slug,
+    theme: 'dark',
+    meta: {
+      titleSuffix: ' · FORGE Coach',
+      icons: [{ rel: 'icon', type: 'image/png', url: '/favicon/favicon-32x32.png' }],
+    },
+    components: {
+      graphics: {
+        Logo: '@/components/admin/brand#AdminLogo',
+        Icon: '@/components/admin/brand#AdminIcon',
+      },
+      beforeDashboard: ['@/components/admin/brand#CoachHome'],
+    },
     importMap: {
       baseDir: path.resolve(dirname),
     },

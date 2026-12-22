@@ -36,6 +36,7 @@ const inviteHandler = async (req: PayloadRequest) => {
 
 export const Clients: CollectionConfig = {
   slug: 'clients',
+  labels: { singular: 'Trainee', plural: 'Trainees' },
   auth: {
     tokenExpiration: 60 * 60 * 2, // 2h session
     maxLoginAttempts: 5,
@@ -46,9 +47,9 @@ export const Clients: CollectionConfig = {
     },
   },
   admin: {
-    useAsTitle: 'email',
-    defaultColumns: ['name', 'email', 'status', 'lastWorkoutAt'],
-    group: 'Accounts',
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'email', 'phone', 'status', 'lastWorkoutAt'],
+    group: 'Team',
   },
   access: {
     create: isAdmin,
@@ -254,7 +255,7 @@ export const Clients: CollectionConfig = {
       type: 'join',
       collection: 'plans',
       on: 'client',
-      label: "Client's plans",
+      label: "Trainee's plans",
     },
     {
       name: 'phone',

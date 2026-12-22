@@ -52,12 +52,19 @@ export function ExerciseCard({
   // The set number reserved by the first autosave of the open form, so every
   // subsequent autosave updates the same row instead of appending new ones.
   const draftSetNumber = useRef<number | null>(null)
-  const fields: MetricField[] =
+  // Plans prescribe per-side reps only for unilateral moves; everything else
+  // is two-sided and logs a single weight/reps pair (stored in the left fields).
+  const bilateral = !exercise.repsLeft && !exercise.repsRight
+  const allFields: MetricField[] =
     exercise.targetType === 'duration'
       ? ['weightLeft', 'weightRight', 'durationSec']
       : getTrackingFields(exercise.exercise?.trackingType)
+  const fields = bilateral
+    ? allFields.filter((field) => field !== 'weightRight' && field !== 'repsRight')
+    : allFields
   const prefillValues: MetricFormValues = {
-    repsLeft: exercise.repsLeft ?? '',
+    ...(bilateral && exercise.kg && !Number.isNaN(Number(exercise.kg)) ? { weightLeft: exercise.kg } : {}),
+    repsLeft: exercise.repsLeft ?? (bilateral ? (exercise.reps?.split('-')[0] ?? '') : ''),
     repsRight: exercise.repsRight ?? '',
     note: '',
   }
@@ -115,6 +122,7 @@ export function ExerciseCard({
         (open ? (
           <SeriesForm
             fields={fields}
+            bilateral={bilateral}
             initial={prefillValues}
             onAutosave={async (values) => {
               await saveDraft(values)

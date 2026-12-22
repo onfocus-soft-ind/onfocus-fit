@@ -1,0 +1,17 @@
+
+/* FORGE coach console theme: dark with lime accent */
+html[data-theme='dark'] {
+  --theme-bg: #0a0b0e;
+  --theme-input-bg: #15171c;
+  --theme-elevation-0: #0a0b0e;
+  --theme-elevation-50: #111318;
+  --theme-elevation-100: #15171c;
+  --theme-elevation-150: #1b1e24;
+  --theme-success-500: #c6f432;
+}
+.btn--style-primary {
+  background-color: #c6f432 !important;
+  color: #0a0b0e !important;
+}
+.nav__link.active,
+.nav__link:hover { color: #c6f432; }

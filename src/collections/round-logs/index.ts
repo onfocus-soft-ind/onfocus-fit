@@ -5,6 +5,7 @@ import { assertDeletableOwnSession, assertWritableOwnSession } from '../shared/l
 export const RoundLogs: CollectionConfig = {
   slug: 'round-logs',
   admin: {
+    hidden: true,
     useAsTitle: 'id',
     defaultColumns: ['session', 'group', 'roundNumber', 'status', 'client'],
     group: 'Training log',

@@ -29,12 +29,14 @@ const AUTOSAVE_DEBOUNCE_MS = 900
 
 export function SeriesForm({
   fields,
+  bilateral = false,
   initial,
   onSubmit,
   onAutosave,
   onCancel,
 }: {
   fields: MetricField[]
+  bilateral?: boolean
   initial: MetricFormValues
   onSubmit: (values: MetricFormValues) => Promise<void>
   /**
@@ -138,6 +140,7 @@ export function SeriesForm({
           <MetricFieldInput
             key={field}
             field={field}
+            bilateral={bilateral}
             isFirst={field === firstField}
             autoFocus={index === 0}
             register={register}
@@ -147,7 +150,7 @@ export function SeriesForm({
         ))}
         {hasBodyweightFields && (
           <Button size="sm" variant="secondary" type="button" onClick={toggleBodyweight}>
-            {isBodyweight ? t('bodyweightActive') : 'MC'}
+            {isBodyweight ? t('bodyweightActive') : 'Bodyweight'}
           </Button>
         )}
       </div>
