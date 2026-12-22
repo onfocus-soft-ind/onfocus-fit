@@ -4,15 +4,13 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import React from 'react'
-import { Dumbbell, History, NotebookPen, TrendingUp, Trophy } from 'lucide-react'
+import { House, NotebookPen, TrendingUp } from 'lucide-react'
 import { joinClasses } from '@/lib/class-names'
 
 const NAV_ITEMS = [
-  { href: '/', key: 'today', icon: Dumbbell, exact: true },
-  { href: '/diary', key: 'diary', icon: NotebookPen, exact: false },
-  { href: '/history', key: 'history', icon: History, exact: false },
+  { href: '/', key: 'home', icon: House, exact: true },
   { href: '/progress', key: 'progress', icon: TrendingUp, exact: false },
-  { href: '/rewards', key: 'rewards', icon: Trophy, exact: false },
+  { href: '/diary', key: 'diary', icon: NotebookPen, exact: false },
 ] as const
 
 /** Mobile-first bottom navigation for the client app. */
@@ -33,12 +31,12 @@ export function AppNav() {
               key={key}
               href={href}
               className={joinClasses(
-                'flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium',
+                'flex flex-1 flex-col items-center gap-1 py-3 text-xs font-semibold',
                 active ? '' : 'text-ui-fg-muted',
               )}
               style={active ? { color: 'var(--color-stat-blue)' } : undefined}
             >
-              <Icon size={18} />
+              <Icon size={22} />
               {t(key)}
             </Link>
           )

@@ -37,7 +37,13 @@ const TEMPLATES = [
   'Fee reminder: this month’s fee is due. Thank you!',
 ]
 
-export function MessageComposer({ trainees }: { trainees: { id: number; name: string }[] }) {
+const waNumber = (phone?: string | null) => {
+  const digits = (phone ?? '').replace(/\D/g, '')
+  if (!digits) return null
+  return digits.length === 10 ? `91${digits}` : digits
+}
+
+export function MessageComposer({ trainees }: { trainees: { id: number; name: string; phone?: string | null }[] }) {
   const [to, setTo] = useState<string>('all')
   const [text, setText] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -50,6 +56,11 @@ export function MessageComposer({ trainees }: { trainees: { id: number; name: st
       body: JSON.stringify({ clientId: to === 'all' ? null : Number(to), text }),
     })
     setState(res.ok ? 'sent' : 'error')
+    // Hand off to WhatsApp with the text ready; "Everyone" opens WhatsApp's contact picker.
+    const person = trainees.find((t) => String(t.id) === to)
+    const num = person ? waNumber(person.phone) : null
+    const url = `https://wa.me/${num ?? ''}?text=${encodeURIComponent(text)}`
+    window.open(url, '_blank')
     if (res.ok) setText('')
   }
 
@@ -96,9 +107,9 @@ export function MessageComposer({ trainees }: { trainees: { id: number; name: st
         className="w-full rounded-2xl py-4 text-base font-black uppercase tracking-wide text-[#0a0b0e] disabled:opacity-40"
         style={{ background: 'var(--color-stat-blue)' }}
       >
-        {state === 'sending' ? 'Sending…' : 'Send'}
+        {state === 'sending' ? 'Opening…' : '🟢 Send on WhatsApp'}
       </button>
-      {state === 'sent' && <p className="text-center text-sm" style={{ color: 'var(--color-stat-blue)' }}>✓ Sent. It shows in their app and on their phone if reminders are on.</p>}
+      {state === 'sent' && <p className="text-center text-sm" style={{ color: 'var(--color-stat-blue)' }}>✓ Opened WhatsApp — tap send there. A copy is also saved in their app.</p>}
       {state === 'error' && <p className="text-center text-sm text-red-400">Could not send. Try again.</p>}
     </div>
   )

@@ -43,8 +43,18 @@ export default async function CoachSessionPage({
         .filter((l) => l.exIdx >= 0)
     : []
 
+  const lib = await payload.find({
+    collection: 'exercises',
+    where: { archived: { not_equals: true } },
+    depth: 0,
+    pagination: false,
+    overrideAccess: true,
+  })
+  const library = lib.docs.map((e) => ({ id: e.id, name: e.name, group: e.muscleGroup || 'Other', cardio: e.trackingType === 'cardio' }))
+
   return (
     <SessionLogger
+      library={library}
       clientId={clientId}
       clientName={plan.clientName}
       workoutId={workoutId}

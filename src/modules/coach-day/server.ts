@@ -1,5 +1,6 @@
 import 'server-only'
 
+import { fmtDuration } from '@/modules/coach-day/format'
 import { getPayload, type Payload } from 'payload'
 import config from '@/payload.config'
 
@@ -149,7 +150,7 @@ export async function loadSessionPlan(clientId: number, workoutId: number, curre
           ).docs.map((d) =>
             d.isBodyweight || d.weightLeft == null
               ? d.durationSec
-                ? `${d.durationSec}s`
+                ? fmtDuration(d.durationSec)
                 : `BW × ${d.repsLeft ?? '–'}`
               : `${d.weightLeft}×${d.repsLeft ?? '–'}`,
           )

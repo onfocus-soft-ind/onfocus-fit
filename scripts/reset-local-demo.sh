@@ -9,3 +9,4 @@ yarn payload migrate
 yarn seed:foods
 yarn seed:demo
 yarn seed:coaching
+yarn seed:exercises

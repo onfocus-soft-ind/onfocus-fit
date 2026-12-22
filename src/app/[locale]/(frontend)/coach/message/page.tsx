@@ -16,7 +16,7 @@ export default async function CoachMessagePage() {
   return (
     <div className="mx-auto max-w-xl px-4 pt-5">
       <h1 className="mb-4 font-display text-4xl font-black uppercase italic leading-none">Message</h1>
-      <MessageComposer trainees={clients.docs.map((c) => ({ id: c.id, name: c.name || c.email }))} />
+      <MessageComposer trainees={clients.docs.map((c) => ({ id: c.id, name: c.name || c.email, phone: c.phone }))} />
     </div>
   )
 }

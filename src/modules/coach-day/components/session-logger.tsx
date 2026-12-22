@@ -1,10 +1,12 @@
 'use client'
 
+import { fmtDuration } from '@/modules/coach-day/format'
 import { useRouter } from 'next/navigation'
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { ExercisePicker, HoldTimer, type LibraryExercise } from './exercise-picker'
 
 export type SessionExercise = {
-  rowId: number
+  rowId: number | null
   exerciseId: number | null
   name: string
   timed: boolean
@@ -53,9 +55,10 @@ export function SessionLogger({
   clientName,
   workoutId,
   workoutTitle,
-  exercises,
+  exercises: planExercises,
   existingLogId,
   initialLogged = [],
+  library = [],
 }: {
   clientId: number
   clientName: string
@@ -64,7 +67,11 @@ export function SessionLogger({
   exercises: SessionExercise[]
   existingLogId: number | null
   initialLogged?: Logged[]
+  library?: LibraryExercise[]
 }) {
+  const [exercises, setExercises] = useState<SessionExercise[]>(planExercises)
+  const [picker, setPicker] = useState<null | 'change' | 'add'>(null)
+  const savedIds = useRef(new Map<string, number>())
   const router = useRouter()
   const [logId, setLogId] = useState<number | null>(existingLogId)
   // Resume where the session left off: first exercise that still has sets to do.
@@ -95,7 +102,7 @@ export function SessionLogger({
     setKg(num(ex.lastKg ?? ex.targetKg, 0))
     setReps(num(ex.lastReps ?? ex.targetReps, 8))
     setSec(ex.targetSec ?? 45)
-  }, [exIdx]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [exIdx, ex?.exerciseId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000)
@@ -137,17 +144,25 @@ export function SessionLogger({
       client: clientId,
       exercise: ex.exerciseId,
       exerciseName: ex.name,
-      exerciseRow: ex.rowId,
+      ...(ex.rowId ? { exerciseRow: ex.rowId } : {}),
       setNumber: setNo,
       setType: 'normal',
       completedAt: new Date().toISOString(),
       ...(ex.timed ? { durationSec: sec } : { weightLeft: kg || null, repsLeft: String(reps), isBodyweight: kg === 0 }),
     }
-    const res = await fetch('/api/set-logs/upsert', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    })
+    const key = `${exIdx}-${setNo}-${ex.exerciseId}`
+    const prevId = savedIds.current.get(key)
+    const res = ex.rowId
+      ? await fetch('/api/set-logs/upsert', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      : await fetch(prevId ? `/api/set-logs/${prevId}` : '/api/set-logs', {
+          method: prevId ? 'PATCH' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        })
+    if (res.ok && !ex.rowId && !prevId) {
+      const j = await res.clone().json().catch(() => null)
+      if (j?.doc?.id) savedIds.current.set(key, j.doc.id)
+    }
     setSaving(false)
     if (!res.ok) {
       setError('Save failed — check connection and tap again.')
@@ -155,6 +170,48 @@ export function SessionLogger({
     }
     setLogged([...logged.filter((l) => !(l.exIdx === exIdx && l.setNo === setNo)), { exIdx, setNo, kg: ex.timed ? null : kg, reps: ex.timed ? null : reps, sec: ex.timed ? sec : null }])
     advance()
+  }
+
+  const pick = async (lib: LibraryExercise) => {
+    // Pull this trainee's most recent sets of the chosen exercise for reference.
+    const qs = new URLSearchParams({
+      'where[client][equals]': String(clientId),
+      'where[exercise][equals]': String(lib.id),
+      sort: '-completedAt',
+      limit: '6',
+      depth: '0',
+    })
+    const hist = await fetch(`/api/set-logs?${qs}`).then((r) => r.json()).catch(() => null)
+    const docs: { session: number; weightLeft?: number | null; repsLeft?: string | null; durationSec?: number | null; completedAt?: string | null }[] =
+      (hist?.docs ?? []).filter((d: { session: number }) => d.session !== logId)
+    const lastSession = docs[0]?.session
+    const lastDocs = docs.filter((d) => d.session === lastSession).reverse()
+    const next: SessionExercise = {
+      rowId: null,
+      exerciseId: lib.id,
+      name: lib.name,
+      timed: lib.cardio,
+      sets: lib.cardio ? 1 : 3,
+      targetReps: null,
+      targetKg: null,
+      targetSec: lib.cardio ? 600 : null,
+      lastKg: lastDocs.at(-1)?.weightLeft ?? null,
+      lastReps: lastDocs.at(-1)?.repsLeft ?? null,
+      lastSets: lastDocs.map((d) => (d.durationSec ? fmtDuration(d.durationSec) : d.weightLeft ? `${d.weightLeft}×${d.repsLeft ?? '–'}` : `BW×${d.repsLeft ?? '–'}`)),
+      lastDate: docs[0]?.completedAt ? new Date(docs[0].completedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : null,
+    }
+    if (picker === 'change' && !done) {
+      setExercises(exercises.map((e, i) => (i === exIdx ? next : e)))
+      setLogged(logged.filter((l) => l.exIdx !== exIdx))
+      setSetNo(1)
+    } else {
+      const at = done ? exercises.length : exIdx + 1
+      setExercises([...exercises.slice(0, at), next, ...exercises.slice(at)])
+      setLogged(logged.map((l) => (l.exIdx >= at ? { ...l, exIdx: l.exIdx + 1 } : l)))
+      setExIdx(at)
+      setSetNo(1)
+    }
+    setPicker(null)
   }
 
   const finish = async () => {
@@ -173,6 +230,14 @@ export function SessionLogger({
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-[#0a0b0e] text-white">
+      {picker && (
+        <ExercisePicker
+          library={library}
+          title={picker === 'change' ? 'Change exercise' : 'Add exercise'}
+          onPick={pick}
+          onClose={() => setPicker(null)}
+        />
+      )}
       {/* Header */}
       <div className="flex items-center justify-between px-4 pb-2 pt-[calc(env(safe-area-inset-top)+12px)]">
         <button type="button" onClick={() => router.push('/coach')} className="text-sm text-white/50">✕ Close</button>
@@ -192,9 +257,16 @@ export function SessionLogger({
             Exercise {exIdx + 1}/{exercises.length} · Set {setNo}/{ex.sets}
           </div>
           <h1 className="mt-1 font-display text-4xl font-black uppercase italic leading-none">{ex.name}</h1>
-          <div className="mt-1 text-xs text-white/50">
-            Plan: {ex.sets} × {ex.timed ? `${ex.targetSec ?? 45}s` : `${ex.targetReps ?? '—'}${ex.targetKg ? ` @ ${ex.targetKg} kg` : ''}`}
+          <div className="mt-2 flex gap-2">
+            <button type="button" onClick={() => setPicker('change')} className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-white/80">⇄ Change exercise</button>
+            <button type="button" onClick={() => setPicker('add')} className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-white/80">+ Add exercise</button>
+            <button type="button" onClick={() => setExercises(exercises.map((e, i) => (i === exIdx ? { ...e, sets: e.sets + 1 } : e)))} className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-white/80">+1 set</button>
           </div>
+          {(ex.targetReps || ex.targetKg || ex.targetSec) && (
+          <div className="mt-2 text-xs text-white/50">
+            Plan: {ex.sets} × {ex.timed ? fmtDuration(ex.targetSec ?? 45) : `${ex.targetReps ?? '—'}${ex.targetKg ? ` @ ${ex.targetKg} kg` : ''}`}
+          </div>
+          )}
           {ex.lastSets.length > 0 && (
             <div className="mt-2 text-xs text-white/50">
               Last time{ex.lastDate ? ` (${ex.lastDate})` : ''}:{' '}
@@ -208,7 +280,7 @@ export function SessionLogger({
               Today:{' '}
               {thisEx.map((l) => (
                 <span key={l.setNo} className="mr-1 inline-block rounded-md bg-white/5 px-1.5 py-0.5 font-mono">
-                  {l.sec != null ? `${l.sec}s` : l.kg ? `${l.kg}×${l.reps}` : `BW×${l.reps}`}
+                  {l.sec != null ? fmtDuration(l.sec) : l.kg ? `${l.kg}×${l.reps}` : `BW×${l.reps}`}
                 </span>
               ))}
             </div>
@@ -216,7 +288,14 @@ export function SessionLogger({
 
           <div className="flex flex-1 flex-col justify-center gap-8">
             {ex.timed ? (
-              <Stepper label="Seconds" value={sec} step={5} onChange={setSec} unit="sec" />
+              ex.targetSec && ex.targetSec >= 120 || sec >= 120 ? (
+                <Stepper label="Minutes" value={Math.round(sec / 60)} step={1} onChange={(m) => setSec(Math.max(0, m) * 60)} unit="min" />
+              ) : (
+                <div>
+                  <HoldTimer key={`${exIdx}-${setNo}`} onStop={setSec} />
+                  <Stepper label="Seconds" value={sec} step={5} onChange={setSec} unit="sec" />
+                </div>
+              )
             ) : (
               <>
                 <Stepper label="Weight" value={kg} step={2.5} onChange={setKg} unit="kg (0 = bodyweight)" />
@@ -254,7 +333,7 @@ export function SessionLogger({
                 <div key={e.rowId} className="rounded-xl border border-white/10 p-3">
                   <div className="font-bold">{e.name}</div>
                   <div className="mt-1 font-mono text-sm text-white/70">
-                    {sets.length ? sets.map((l) => (l.sec != null ? `${l.sec}s` : l.kg ? `${l.kg}×${l.reps}` : `BW×${l.reps}`)).join('  ·  ') : 'skipped'}
+                    {sets.length ? sets.map((l) => (l.sec != null ? fmtDuration(l.sec) : l.kg ? `${l.kg}×${l.reps}` : `BW×${l.reps}`)).join('  ·  ') : 'skipped'}
                   </div>
                 </div>
               )
@@ -270,9 +349,10 @@ export function SessionLogger({
           >
             {saving ? 'Submitting…' : '✓ Finish & submit session'}
           </button>
-          <button type="button" className="mt-3 text-sm text-white/50" onClick={() => { setExIdx(exercises.length - 1); setSetNo(1) }}>
-            ← Add more sets
-          </button>
+          <div className="mt-3 flex justify-between text-sm text-white/50">
+            <button type="button" onClick={() => { setExIdx(exercises.length - 1); setSetNo(1) }}>← Add more sets</button>
+            <button type="button" onClick={() => setPicker('add')}>+ Add exercise</button>
+          </div>
         </div>
       )}
     </div>
