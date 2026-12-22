@@ -15,6 +15,7 @@ import * as migration_20260830_121520_foods_and_meal_items from './20260830_1215
 import * as migration_20260830_124858_kcal_target from './20260830_124858_kcal_target';
 import * as migration_20260830_141943_hevy_pack from './20260830_141943_hevy_pack';
 import * as migration_20260830_142809_client_profile from './20260830_142809_client_profile';
+import * as migration_20261222_185432_forge_coaching from './20261222_185432_forge_coaching';
 
 export const migrations = [
   {
@@ -100,6 +101,11 @@ export const migrations = [
   {
     up: migration_20260830_142809_client_profile.up,
     down: migration_20260830_142809_client_profile.down,
-    name: '20260830_142809_client_profile'
+    name: '20260830_142809_client_profile',
+  },
+  {
+    up: migration_20261222_185432_forge_coaching.up,
+    down: migration_20261222_185432_forge_coaching.down,
+    name: '20261222_185432_forge_coaching'
   },
 ];

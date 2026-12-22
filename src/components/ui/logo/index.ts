@@ -1,1 +1,1 @@
-export { Logo } from './logo'
+export { Logo, MadeBy } from './logo'

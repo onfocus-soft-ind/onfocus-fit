@@ -503,3 +503,16 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .sheet-panel, .sheet-backdrop { animation: none; }
 }
+
+/* OnFocus Fit brand: dark theme with a lime accent */
+.dark {
+  --color-stat-blue: #c6f432;
+  --color-ui-fg-interactive: #c6f432;
+  --color-ui-fg-interactive-hover: #d8ff5c;
+  --color-ui-bg-interactive: #c6f432;
+  --color-ui-border-interactive: #c6f432;
+  --color-ui-fg-on-color: #0a0b0e;
+  --shadow-borders-interactive: 0 0 0 1px #c6f432;
+  --shadow-borders-interactive-with-active: 0 0 0 2px #c6f432;
+  --shadow-borders-interactive-w-focus: 0 0 0 2px #c6f432;
+}

@@ -175,7 +175,7 @@ export function OnboardingWizard({ clientId }: { clientId: number }) {
       </div>
 
       <div className={statLabelClass} style={{ color: 'var(--color-stat-blue)' }}>
-        ArmanOS
+        FORGE
       </div>
       <h1 className="font-display mt-1 text-4xl font-bold uppercase leading-none tracking-wide text-ui-fg-base">
         {t(`q_${step}`)}

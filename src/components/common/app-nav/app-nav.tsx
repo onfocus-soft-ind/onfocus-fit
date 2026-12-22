@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import React from 'react'
-import { Dumbbell, History, NotebookPen, TrendingUp } from 'lucide-react'
+import { Dumbbell, History, NotebookPen, TrendingUp, Trophy } from 'lucide-react'
 import { joinClasses } from '@/lib/class-names'
 
 const NAV_ITEMS = [
@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: '/diary', key: 'diary', icon: NotebookPen, exact: false },
   { href: '/history', key: 'history', icon: History, exact: false },
   { href: '/progress', key: 'progress', icon: TrendingUp, exact: false },
+  { href: '/rewards', key: 'rewards', icon: Trophy, exact: false },
 ] as const
 
 /** Mobile-first bottom navigation for the client app. */
@@ -20,6 +21,7 @@ export function AppNav() {
   const pathname = usePathname()
   // Strip the locale prefix ("/en/history" → "/history") for matching.
   const path = pathname.replace(/^\/(pl|en)(?=\/|$)/, '') || '/'
+  if (/^\/(login|set-password|onboarding|share)/.test(path) || /\/workout|\/session/.test(path)) return null
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-ui-border-base bg-ui-bg-component pb-[env(safe-area-inset-bottom)]">

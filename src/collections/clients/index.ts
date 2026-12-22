@@ -70,6 +70,20 @@ export const Clients: CollectionConfig = {
     },
   ],
   hooks: {
+    beforeChange: [
+      // A newly recorded payment pushes the next due date one month past it.
+      ({ data, originalDoc }) => {
+        const payments = data?.fees?.payments as { paidOn?: string }[] | undefined
+        const before = (originalDoc?.fees?.payments ?? []).length
+        if (!payments || payments.length <= before) return data
+        const latest = payments.map((p) => p.paidOn).filter(Boolean).sort().at(-1)
+        if (!latest) return data
+        const due = new Date(latest)
+        due.setMonth(due.getMonth() + 1)
+        data.fees = { ...data.fees, nextDueDate: due.toISOString() }
+        return data
+      },
+    ],
     beforeValidate: [validatePassword],
     beforeLogin: [
       ({ user }) => {
@@ -241,6 +255,48 @@ export const Clients: CollectionConfig = {
       collection: 'plans',
       on: 'client',
       label: "Client's plans",
+    },
+    {
+      name: 'phone',
+      type: 'text',
+      label: 'Phone',
+      access: { read: isAdminField, update: isAdminField },
+    },
+    {
+      name: 'fees',
+      type: 'group',
+      label: 'Fees',
+      access: { read: isAdminField, update: isAdminField },
+      admin: { description: 'Coach-only. Due date rolls forward when you add a payment.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'monthlyFee', type: 'number', label: 'Monthly fee (₹)', min: 0, admin: { width: '50%' } },
+            {
+              name: 'nextDueDate',
+              type: 'date',
+              label: 'Next due date',
+              admin: { width: '50%', date: { pickerAppearance: 'dayOnly' } },
+            },
+          ],
+        },
+        {
+          name: 'payments',
+          type: 'array',
+          label: 'Payments',
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'paidOn', type: 'date', required: true, label: 'Paid on', admin: { width: '33%', date: { pickerAppearance: 'dayOnly' } } },
+                { name: 'amount', type: 'number', min: 0, label: 'Amount (₹)', admin: { width: '33%' } },
+                { name: 'note', type: 'text', label: 'Note', admin: { width: '33%' } },
+              ],
+            },
+          ],
+        },
+      ],
     },
     {
       name: 'notes',

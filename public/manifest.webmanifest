@@ -1,11 +1,11 @@
 {
-  "name": "ArmanOS",
-  "short_name": "ArmanOS",
-  "description": "Personal training & workout tracking",
+  "name": "FORGE",
+  "short_name": "FORGE",
+  "description": "Train with your coach. Log it. Level up. A product of OnFocus.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f6f8",
-  "theme_color": "#f5f6f8",
+  "background_color": "#0a0b0e",
+  "theme_color": "#0a0b0e",
   "icons": [
     {
       "src": "/favicon/android-icon-192x192.png",

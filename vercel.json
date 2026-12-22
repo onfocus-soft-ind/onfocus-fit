@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "yarn migrate:prod && yarn build"
+  "buildCommand": "yarn migrate:prod && yarn build",
+  "crons": [
+    {
+      "path": "/api/cron/reminders",
+      "schedule": "30 14 * * *"
+    }
+  ]
 }

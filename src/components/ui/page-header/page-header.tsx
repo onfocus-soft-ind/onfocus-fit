@@ -12,7 +12,7 @@ type PageHeaderProps = {
   className?: string
 }
 
-const logoClass = 'h-7 w-auto sm:h-8'
+const logoClass = 'text-xl sm:text-2xl'
 
 export function PageHeader({ title, subtitle, right, layout = 'inline', className }: PageHeaderProps) {
   const subtitleNode = subtitle && (

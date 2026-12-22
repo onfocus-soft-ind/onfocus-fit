@@ -1,3 +1,4 @@
+import { AppNav } from '@/components/common/app-nav'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { Barlow, Barlow_Condensed } from 'next/font/google'
@@ -21,21 +22,21 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  colorScheme: 'light',
-  themeColor: '#f5f6f8',
+  colorScheme: 'dark',
+  themeColor: '#0a0b0e',
 }
 
 export const metadata = {
-  description: 'Personal training & workout tracking',
-  title: 'ArmanOS',
+  description: 'Train with your coach. Log it. Level up.',
+  title: 'FORGE',
   robots: {
     index: false,
     follow: false,
   },
   appleWebApp: {
     capable: true,
-    title: 'ArmanOS',
-    statusBarStyle: 'default',
+    title: 'FORGE',
+    statusBarStyle: 'black-translucent',
   },
   icons: {
     icon: [
@@ -68,11 +69,12 @@ export default async function RootLayout(props: {
   const messages = await getMessages()
 
   return (
-    <html lang={locale} className={`${displayFont.variable} ${bodyFont.variable}`}>
+    <html lang={locale} className={`dark ${displayFont.variable} ${bodyFont.variable}`}>
       <body className="bg-ui-bg-base text-ui-fg-base">
         <div className="fx-ambient" aria-hidden />
         <NextIntlClientProvider messages={messages}>
-          <main>{props.children}</main>
+          <main className="pb-20">{props.children}</main>
+          <AppNav />
         </NextIntlClientProvider>
         <RegisterSw />
       </body>

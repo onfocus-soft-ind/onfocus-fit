@@ -85,6 +85,8 @@ export interface Config {
     'diary-entries': DiaryEntry;
     foods: Food;
     'body-measurements': BodyMeasurement;
+    'coach-messages': CoachMessage;
+    'push-subscriptions': PushSubscription;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -113,6 +115,8 @@ export interface Config {
     'diary-entries': DiaryEntriesSelect<false> | DiaryEntriesSelect<true>;
     foods: FoodsSelect<false> | FoodsSelect<true>;
     'body-measurements': BodyMeasurementsSelect<false> | BodyMeasurementsSelect<true>;
+    'coach-messages': CoachMessagesSelect<false> | CoachMessagesSelect<true>;
+    'push-subscriptions': PushSubscriptionsSelect<false> | PushSubscriptionsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -232,6 +236,22 @@ export interface Client {
     docs?: (number | Plan)[];
     hasNextPage?: boolean;
     totalDocs?: number;
+  };
+  phone?: string | null;
+  /**
+   * Coach-only. Due date rolls forward when you add a payment.
+   */
+  fees?: {
+    monthlyFee?: number | null;
+    nextDueDate?: string | null;
+    payments?:
+      | {
+          paidOn: string;
+          amount?: number | null;
+          note?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   notes?: string | null;
   updatedAt: string;
@@ -633,6 +653,33 @@ export interface BodyMeasurement {
   createdAt: string;
 }
 /**
+ * Send motivation or guidance. Leave "Trainee" empty to message everyone.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coach-messages".
+ */
+export interface CoachMessage {
+  id: number;
+  client?: (number | null) | Client;
+  kind?: ('motivation' | 'guidance' | 'reminder') | null;
+  text: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "push-subscriptions".
+ */
+export interface PushSubscription {
+  id: number;
+  client: number | Client;
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -723,6 +770,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'body-measurements';
         value: number | BodyMeasurement;
+      } | null)
+    | ({
+        relationTo: 'coach-messages';
+        value: number | CoachMessage;
+      } | null)
+    | ({
+        relationTo: 'push-subscriptions';
+        value: number | PushSubscription;
       } | null);
   globalSlug?: string | null;
   user:
@@ -818,6 +873,21 @@ export interface ClientsSelect<T extends boolean = true> {
   dailyKcalTarget?: T;
   lastWorkoutAt?: T;
   plans?: T;
+  phone?: T;
+  fees?:
+    | T
+    | {
+        monthlyFee?: T;
+        nextDueDate?: T;
+        payments?:
+          | T
+          | {
+              paidOn?: T;
+              amount?: T;
+              note?: T;
+              id?: T;
+            };
+      };
   notes?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1115,6 +1185,29 @@ export interface BodyMeasurementsSelect<T extends boolean = true> {
   armCm?: T;
   thighCm?: T;
   note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coach-messages_select".
+ */
+export interface CoachMessagesSelect<T extends boolean = true> {
+  client?: T;
+  kind?: T;
+  text?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "push-subscriptions_select".
+ */
+export interface PushSubscriptionsSelect<T extends boolean = true> {
+  client?: T;
+  endpoint?: T;
+  p256dh?: T;
+  auth?: T;
   updatedAt?: T;
   createdAt?: T;
 }

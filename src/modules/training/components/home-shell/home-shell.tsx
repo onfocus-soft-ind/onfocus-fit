@@ -154,6 +154,24 @@ function HomeContent({ clientId, displayName, plans, dailyKcalTarget, dashboard 
         <LogoutButton />
       </header>
 
+      <section className="relative -mx-5 overflow-hidden sm:mx-0 sm:rounded-3xl" style={{ height: 190 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=70"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0e] via-[#0a0b0e]/60 to-transparent" />
+        <div className="absolute bottom-4 left-5 right-5">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.3em]" style={{ color: 'var(--color-stat-blue)' }}>
+            Show up. Log it. Level up.
+          </div>
+          <div className="font-display text-4xl font-black italic uppercase leading-none tracking-wide text-white">
+            Forge your day
+          </div>
+        </div>
+      </section>
+
       <DailyRings
         kcalTarget={dailyKcalTarget}
         workout={{ hasProgram: Boolean(activeWorkout) && isToday, prescribedSets }}
