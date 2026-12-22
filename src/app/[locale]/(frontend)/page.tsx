@@ -22,7 +22,7 @@ export default async function HomePage() {
   const [board, messages, cal, last, coach, fresh] = await Promise.all([
     loadLeaderboard(),
     loadCoachMessages(clientId, 1),
-    attendanceCalendar(clientId, me.schedule?.days, 1),
+    attendanceCalendar(clientId, me.schedule?.days, 6),
     lastSession(clientId),
     coachCard(),
     payload.findByID({ collection: 'clients', id: clientId, depth: 0, overrideAccess: true }),
