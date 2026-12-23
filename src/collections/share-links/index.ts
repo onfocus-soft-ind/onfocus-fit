@@ -4,6 +4,7 @@ import { isAdmin } from '../../access'
 export const ShareLinks: CollectionConfig = {
   slug: 'share-links',
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'label',
     defaultColumns: ['label', 'plan', 'permissions', 'expiresAt', 'active'],
     group: 'Sharing',

@@ -51,6 +51,7 @@ const finishHandler = async (req: PayloadRequest) => {
 export const WorkoutLogs: CollectionConfig = {
   slug: 'workout-logs',
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'title',
     defaultColumns: ['title', 'workout', 'startedAt', 'completedAt', 'client'],
     group: 'Training log',

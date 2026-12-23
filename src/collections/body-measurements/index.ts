@@ -10,6 +10,7 @@ import { validateNonNegative, validateWeight } from '../shared/log-integrity'
 export const BodyMeasurements: CollectionConfig = {
   slug: 'body-measurements',
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'id',
     defaultColumns: ['client', 'measuredAt', 'weightKg', 'waistCm'],
     group: 'Training log',

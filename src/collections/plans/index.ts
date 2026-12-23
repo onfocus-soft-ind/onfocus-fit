@@ -5,6 +5,7 @@ import { duplicatePlanHandler } from './duplicate'
 export const Plans: CollectionConfig = {
   slug: 'plans',
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'title',
     defaultColumns: ['title', 'client', 'status', 'updatedAt'],
     group: 'Training plan',

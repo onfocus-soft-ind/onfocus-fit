@@ -10,6 +10,7 @@ import { isAdmin } from '../../access'
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: {
+    hideAPIURL: true,
     hidden: true,
   },
   access: {

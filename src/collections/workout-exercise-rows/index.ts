@@ -14,6 +14,7 @@ const PROTOCOL_OPTIONS = [
 export const WorkoutExerciseRows: CollectionConfig = {
   slug: 'workout-exercise-rows',
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'numer',
     defaultColumns: ['numer', 'exercise', 'group', 'repsLeft', 'repsRight', 'kg'],
     group: 'Training plan',

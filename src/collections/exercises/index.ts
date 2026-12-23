@@ -5,6 +5,7 @@ import { DEFAULT_TRACKING, TRACKING_OPTIONS } from '@/modules/training/exercises
 export const Exercises: CollectionConfig = {
   slug: 'exercises',
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'name',
     defaultColumns: ['name', 'muscleGroup', 'equipment', 'archived'],
     group: 'Catalog',

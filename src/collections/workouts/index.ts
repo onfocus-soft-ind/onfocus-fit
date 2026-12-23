@@ -34,6 +34,7 @@ export const Workouts: CollectionConfig = {
     delete: isAdmin,
   },
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'title',
     defaultColumns: ['title', 'rpe', 'order', 'microcycle'],
     group: 'Training plan',

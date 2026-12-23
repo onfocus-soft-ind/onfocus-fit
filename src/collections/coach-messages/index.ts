@@ -10,6 +10,7 @@ import { sendPushToClients } from '../../modules/notifications/server'
 export const CoachMessages: CollectionConfig = {
   slug: 'coach-messages',
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'text',
     defaultColumns: ['text', 'client', 'kind', 'createdAt'],
     group: 'Coaching',

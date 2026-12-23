@@ -137,6 +137,7 @@ const upsertHandler = async (req: PayloadRequest) => {
 export const SetLogs: CollectionConfig = {
   slug: 'set-logs',
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'id',
     defaultColumns: ['exerciseName', 'setNumber', 'weightLeft', 'weightRight', 'repsLeft', 'repsRight', 'rir', 'client'],
     group: 'Training log',

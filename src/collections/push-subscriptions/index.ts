@@ -4,7 +4,8 @@ import { isAdmin } from '../../access'
 /** Web Push subscriptions, one per trainee device. Written only via /api/push/subscribe. */
 export const PushSubscriptions: CollectionConfig = {
   slug: 'push-subscriptions',
-  admin: { hidden: true },
+  admin: {
+    hideAPIURL: true, hidden: true },
   access: { create: isAdmin, read: isAdmin, update: isAdmin, delete: isAdmin },
   fields: [
     { name: 'client', type: 'relationship', relationTo: 'clients', required: true, index: true },

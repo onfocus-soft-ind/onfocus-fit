@@ -15,3 +15,6 @@ html[data-theme='dark'] {
 }
 .nav__link.active,
 .nav__link:hover { color: #c6f432; }
+
+/* Coach console: hide developer-only tabs (API, Versions) and the API URL. */
+.doc-tabs, .doc-tab, .api-url, a[href$="/api"], a[href*="/versions"] { display: none !important; }

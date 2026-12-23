@@ -23,6 +23,7 @@ const relId = (value: number | { id: number } | null | undefined): number | null
 export const DiaryEntries: CollectionConfig = {
   slug: 'diary-entries',
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'text',
     defaultColumns: ['client', 'entryDate', 'kind', 'totalKcal', 'text'],
     group: 'Training log',

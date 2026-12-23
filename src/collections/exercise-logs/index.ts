@@ -5,6 +5,7 @@ import { assertDeletableOwnSession, assertWritableOwnSession } from '../shared/l
 export const ExerciseLogs: CollectionConfig = {
   slug: 'exercise-logs',
   admin: {
+    hideAPIURL: true,
     hidden: true,
     useAsTitle: 'id',
     defaultColumns: ['exerciseRow', 'session', 'client'],

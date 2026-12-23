@@ -6,6 +6,7 @@ export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'Coach', plural: 'Coaches' },
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'email',
   },
   access: {

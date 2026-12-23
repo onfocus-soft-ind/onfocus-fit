@@ -9,6 +9,7 @@ export const Attendance: CollectionConfig = {
   slug: 'attendance',
   labels: { singular: 'Attendance', plural: 'Attendance' },
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'day',
     defaultColumns: ['day', 'client', 'status', 'markedAt'],
     group: 'Coaching',

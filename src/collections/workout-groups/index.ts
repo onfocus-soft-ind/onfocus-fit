@@ -12,6 +12,7 @@ const PROTOCOL_OPTIONS = [
 export const WorkoutGroups: CollectionConfig = {
   slug: 'workout-groups',
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'id',
     defaultColumns: ['workout', 'protocol', 'rounds', 'order'],
     group: 'Training plan',

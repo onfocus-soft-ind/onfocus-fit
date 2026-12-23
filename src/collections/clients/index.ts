@@ -47,6 +47,7 @@ export const Clients: CollectionConfig = {
     },
   },
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'name',
     defaultColumns: ['name', 'email', 'phone', 'status', 'lastWorkoutAt'],
     group: 'Team',
