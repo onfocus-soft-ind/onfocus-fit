@@ -23,19 +23,22 @@ export default function LoginPage() {
     setError(null)
     setLoading(true)
     try {
-      const res = await fetch('/api/clients/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      })
-      if (!res.ok) {
-        const data = await res.json().catch(() => null)
-        setError(data?.errors?.[0]?.message || t('invalidCredentials'))
+      // One sign-in screen for everyone: trainee first, then coach (home-screen apps always open here).
+      const body = JSON.stringify({ email, password })
+      const post = (path: string) => fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, credentials: 'include' })
+      const res = await post('/api/clients/login')
+      if (res.ok) {
+        router.push('/')
+        router.refresh()
         return
       }
-      // cookie payload-token ustawione przez Payload — przechodzimy do dashboardu
-      router.push('/')
-      router.refresh()
+      const coach = await post('/api/users/login')
+      if (coach.ok) {
+        window.location.href = '/coach'
+        return
+      }
+      const data = await res.json().catch(() => null)
+      setError(data?.errors?.[0]?.message || t('invalidCredentials'))
     } catch {
       setError(t('genericError'))
     } finally {
@@ -92,9 +95,6 @@ export default function LoginPage() {
           {loading ? t('loggingIn') : t('button')}
         </Button>
       </Surface>
-      <a href="/admin/login?redirect=%2Fcoach" className="relative mt-4 w-full max-w-sm text-center text-xs text-white/60 underline-offset-4 hover:underline">
-        Coach? Sign in to the coach console →
-      </a>
       <MadeBy className="relative mt-6 block w-full text-center" />
     </div>
   )

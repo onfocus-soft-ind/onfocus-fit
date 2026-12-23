@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getPayload } from 'payload'
+import { headers as getHeaders } from 'next/headers.js'
 import config from '@/payload.config'
 import { loadTrainingPlans } from '@/modules/training/plans/server'
 import { loadCoachMessages, loadLeaderboard } from '@/modules/gamification/server'
@@ -12,13 +13,15 @@ export const dynamic = 'force-dynamic'
 
 /** Trainee home: one glance — next session, attendance, streak, last workout, coach's word. */
 export default async function HomePage() {
+  const payload = await getPayload({ config: await config })
+  const { user: who } = await payload.auth({ headers: await getHeaders() })
+  if (who?.collection === 'users') redirect('/coach')
   const result = await loadTrainingPlans()
   if (!result.user) redirect('/login')
   if (!result.user.onboardedAt) redirect('/onboarding')
 
   const me = result.user as typeof result.user & { schedule?: { slotTime?: string | null; days?: string[] | null } }
   const clientId = Number(me.id)
-  const payload = await getPayload({ config: await config })
   const [board, messages, cal, last, coach, fresh] = await Promise.all([
     loadLeaderboard(),
     loadCoachMessages(clientId, 1),

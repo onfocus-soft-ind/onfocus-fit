@@ -8,6 +8,6 @@ import config from '@/payload.config'
 export async function requireCoach() {
   const payload = await getPayload({ config: await config })
   const { user } = await payload.auth({ headers: await getHeaders() })
-  if (user?.collection !== 'users') redirect('/admin/login?redirect=/coach')
+  if (user?.collection !== 'users') redirect('/login')
   return payload
 }
