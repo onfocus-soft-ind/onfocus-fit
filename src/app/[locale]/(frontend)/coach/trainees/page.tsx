@@ -62,7 +62,7 @@ export default async function CoachTraineesPage() {
                 {c?.phone ? (
                   <a href={`tel:${c.phone.replace(/\s/g, '')}`} className="rounded-xl border border-ui-border-base py-3">📞 Call</a>
                 ) : <span className="rounded-xl border border-ui-border-base py-3 opacity-40">📞 Call</span>}
-                <Link href={`/progress?client=${r.clientId}`} className="rounded-xl border border-ui-border-base py-3">📈 Progress</Link>
+                <Link href={`/coach/trainees/${r.clientId}/plan`} className="rounded-xl border border-ui-border-base py-3">📋 Plan</Link>
                 {fee.tone === 'ok' ? (
                   <Link href={`/coach/trainees/${r.clientId}`} className="rounded-xl border border-ui-border-base py-3">✏️ Edit</Link>
                 ) : (

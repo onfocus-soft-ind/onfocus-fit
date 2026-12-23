@@ -42,6 +42,12 @@ export default async function TraineeEditPage({ params }: { params: Promise<{ id
         <Link href="/coach/trainees" className="text-sm text-ui-fg-muted">✕</Link>
       </div>
       {c && (
+        <div className="mb-4 grid grid-cols-2 gap-2 text-center text-sm font-semibold">
+          <Link href={`/coach/trainees/${c.id}/plan`} className="rounded-xl py-3 text-[#0a0b0e]" style={{ background: 'var(--color-stat-blue)' }}>📋 Plan</Link>
+          <Link href={`/progress?client=${c.id}`} className="rounded-xl border border-ui-border-base py-3">📈 Progress</Link>
+        </div>
+      )}
+      {c && (
         <section className="mb-4 rounded-2xl border border-ui-border-base bg-ui-bg-component p-4">
           <h2 className="mb-2 text-[11px] font-bold uppercase tracking-wide text-ui-fg-muted">Body weight</h2>
           <WeightLine points={weight} />
