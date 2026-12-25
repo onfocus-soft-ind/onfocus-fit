@@ -11,6 +11,7 @@ export const CoachMessages: CollectionConfig = {
   slug: 'coach-messages',
   admin: {
     hideAPIURL: true,
+    hidden: true,
     useAsTitle: 'text',
     defaultColumns: ['text', 'client', 'kind', 'createdAt'],
     group: 'Coaching',

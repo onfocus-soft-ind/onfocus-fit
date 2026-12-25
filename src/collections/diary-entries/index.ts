@@ -24,6 +24,7 @@ export const DiaryEntries: CollectionConfig = {
   slug: 'diary-entries',
   admin: {
     hideAPIURL: true,
+    hidden: true,
     useAsTitle: 'text',
     defaultColumns: ['client', 'entryDate', 'kind', 'totalKcal', 'text'],
     group: 'Training log',

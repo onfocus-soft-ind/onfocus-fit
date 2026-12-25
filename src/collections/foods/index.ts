@@ -16,6 +16,7 @@ export const Foods: CollectionConfig = {
   slug: 'foods',
   admin: {
     hideAPIURL: true,
+    hidden: true,
     useAsTitle: 'name',
     defaultColumns: ['name', 'kcalPer100g', 'proteinPer100g', 'carbsPer100g', 'fatPer100g', 'archived'],
     group: 'Catalog',

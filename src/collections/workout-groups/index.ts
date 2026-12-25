@@ -13,6 +13,7 @@ export const WorkoutGroups: CollectionConfig = {
   slug: 'workout-groups',
   admin: {
     hideAPIURL: true,
+    hidden: true,
     useAsTitle: 'id',
     defaultColumns: ['workout', 'protocol', 'rounds', 'order'],
     group: 'Training plan',

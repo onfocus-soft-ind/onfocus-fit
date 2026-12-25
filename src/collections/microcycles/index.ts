@@ -39,6 +39,7 @@ export const Microcycles: CollectionConfig = {
   },
   admin: {
     hideAPIURL: true,
+    hidden: true,
     useAsTitle: 'title',
     defaultColumns: ['title', 'rpe', 'order', 'plan'],
     group: 'Training plan',
