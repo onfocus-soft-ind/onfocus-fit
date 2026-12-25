@@ -4,13 +4,12 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import React from 'react'
-import { House, NotebookPen, TrendingUp } from 'lucide-react'
+import { House, TrendingUp } from 'lucide-react'
 import { joinClasses } from '@/lib/class-names'
 
 const NAV_ITEMS = [
   { href: '/', key: 'home', icon: House, exact: true },
   { href: '/progress', key: 'progress', icon: TrendingUp, exact: false },
-  { href: '/diary', key: 'diary', icon: NotebookPen, exact: false },
 ] as const
 
 /** Mobile-first bottom navigation for the client app. */

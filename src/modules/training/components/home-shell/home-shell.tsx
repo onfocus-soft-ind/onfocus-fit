@@ -8,7 +8,6 @@ import { StatusBadge } from '@/components/ui/status-badge'
 import { LogoutButton } from '@/components/common/logout-button'
 import { DailyDataProvider, atNoon, useDailyData } from '@/modules/training/components/daily'
 import { DailyRings, type TaskId } from '@/modules/training/components/daily-rings'
-import { DayTimeline } from '@/modules/training/components/diary/day-timeline'
 import { QuickActions, type QuickAction } from '@/modules/training/components/quick-actions'
 import { WorkoutTracker } from '@/modules/training/components/workout-tracker'
 import type { PlanTree, WorkoutTree } from '@/modules/training/plans'
@@ -244,11 +243,6 @@ function HomeContent({ clientId, displayName, plans, dailyKcalTarget, dashboard 
       )}
 
       <QuickActions open={quickAction} onOpenChange={setQuickAction} />
-
-      <section>
-        <h2 className="mb-2 px-1 text-xs font-semibold text-ui-fg-muted">{isToday ? t('todayLog') : t('dayLog')}</h2>
-        <DayTimeline />
-      </section>
 
       {dashboard}
     </div>
